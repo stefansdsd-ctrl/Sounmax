@@ -1,3 +1,6 @@
+## Batch 378 (nieuw — 2026-11-28)
+- SoftwareAncBar daadwerkelijk geïntegreerd in SoundMaxApp HomeExtrasBar (na EqShapeBar). Controller via remember. Klaar.
+
 ## Batch 377 (nieuw — 2026-11-28)
 - Software ANC geïntegreerd in HomeExtrasBar (na EqShapeBar). Controller via remember in SoundMaxApp. Klaar voor gebruik.
 
@@ -69,4 +72,3 @@
 - Homescreen widgets voor snelle ANC/EQ toggle (partial)
 - Geofence UI to set zones
 - HearingTest UI + save to EqPersist
-- Software ANC integratie in Home (bar klaar met permission)
