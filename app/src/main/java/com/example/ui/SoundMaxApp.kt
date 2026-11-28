@@ -36,6 +36,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.data.HiddenScenes
 import com.example.data.HomeToolProfiles
 import com.example.data.NowPlayingApp
+import com.example.data.SoftwareAncController
 import com.example.ui.theme.ImmersiveBackground
 import com.example.ui.theme.ImmersiveLavenderAccent
 import com.example.ui.theme.ImmersiveNavBackground
@@ -69,6 +70,7 @@ fun SoundMaxApp(
         )
     }
     val sceneController = remember(viewModel) { SceneController(viewModel) }
+    val softwareAncController = remember { SoftwareAncController(context) }
 
     LaunchedEffect(Unit) { HiddenScenes.maybeAutoSlim(context) }
 
@@ -203,6 +205,7 @@ fun SoundMaxApp(
                 EqToolsBar(viewModel = viewModel)
                 AutoEqBar(viewModel = viewModel)
                 EqShapeBar(viewModel = viewModel)
+                SoftwareAncBar(controller = softwareAncController)
             }
             Box(modifier = Modifier.fillMaxSize()) {
                 when (selectedTab) {
