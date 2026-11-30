@@ -1,3 +1,6 @@
+## Batch 380 (nieuw — 2026-11-30)
+- GeofenceBar: Compose UI om Home/Work zones te zetten via huidige locatie. Status updates. Integreer in Home.
+
 ## Batch 379 (nieuw — 2026-11-30)
 - SounmaxWidgetProvider: homescreen widget met ANC-status + one-tap toggle. Klik opent app. Batterij placeholder.
 
@@ -72,6 +75,6 @@
 ## Volgende
 - Auto-ANC veldtest
 - Find-beep GATT-payload (hardware)
-- Geofence UI to set zones
 - HearingTest UI + save to EqPersist
 - Widget batterij live koppelen
+- GeofenceBar integratie in Home
