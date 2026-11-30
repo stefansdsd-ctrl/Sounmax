@@ -1,3 +1,6 @@
+## Batch 379 (nieuw — 2026-11-30)
+- SounmaxWidgetProvider: homescreen widget met ANC-status + one-tap toggle. Klik opent app. Batterij placeholder.
+
 ## Batch 378 (nieuw — 2026-11-28)
 - SoftwareAncBar daadwerkelijk geïntegreerd in SoundMaxApp HomeExtrasBar (na EqShapeBar). Controller via remember. Klaar.
 
@@ -69,6 +72,6 @@
 ## Volgende
 - Auto-ANC veldtest
 - Find-beep GATT-payload (hardware)
-- Homescreen widgets voor snelle ANC/EQ toggle (partial)
 - Geofence UI to set zones
 - HearingTest UI + save to EqPersist
+- Widget batterij live koppelen
