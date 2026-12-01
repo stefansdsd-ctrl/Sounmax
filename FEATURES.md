@@ -1,3 +1,6 @@
+## Batch 381 (nieuw — 2026-12-01)
+- GeofenceBar geïntegreerd in SoundMaxApp HomeExtrasBar (na PlacePinBar). Locatie-gebaseerde EQ/ANC zones nu direct beschikbaar op Home.
+
 ## Batch 380 (nieuw — 2026-11-30)
 - GeofenceBar: Compose UI om Home/Work zones te zetten via huidige locatie. Status updates. Integreer in Home.
 
@@ -77,4 +80,4 @@
 - Find-beep GATT-payload (hardware)
 - HearingTest UI + save to EqPersist
 - Widget batterij live koppelen
-- GeofenceBar integratie in Home
+- GeofenceBar integratie in Home (done)
