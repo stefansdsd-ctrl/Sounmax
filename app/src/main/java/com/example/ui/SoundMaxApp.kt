@@ -197,6 +197,7 @@ fun SoundMaxApp(
                 GenreEqBar(viewModel = viewModel)
                 MicRmsBar()
                 PlacePinBar()
+                GeofenceBar()
                 HeadTrackCalibBar()
                 SpatialHorizonBar()
                 AppEqBar(viewModel = viewModel)
