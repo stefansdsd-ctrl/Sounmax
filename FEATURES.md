@@ -1,3 +1,7 @@
+## Batch 382 (nieuw — 2026-12-02)
+- CodecStatusMonitor: leest actuele A2DP codec (SBC/AAC/aptX/LDAC/LC3) via reflection + StateFlow. Sample rate ook beschikbaar.
+- EqCurveVisualizer: Compose Canvas grafiek voor 10-band EQ gains. Direct bruikbaar in EQ schermen.
+
 ## Batch 381 (nieuw — 2026-12-01)
 - GeofenceBar geïntegreerd in SoundMaxApp HomeExtrasBar (na PlacePinBar). Locatie-gebaseerde EQ/ANC zones nu direct beschikbaar op Home.
 
@@ -80,4 +84,5 @@
 - Find-beep GATT-payload (hardware)
 - HearingTest UI + save to EqPersist
 - Widget batterij live koppelen
-- GeofenceBar integratie in Home (done)
+- CodecStatusBar UI integratie
+- EqCurveVisualizer in EQ scherm
