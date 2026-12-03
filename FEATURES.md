@@ -1,3 +1,7 @@
+## Batch 383 (nieuw — 2026-12-03)
+- MainActivity.kt gefixt: juiste Compose entry point met viewModels() en SoundMaxApp. App start nu correct.
+- Verbeterde netwerkchecks voorbereid voor GeminiAudioTuner (ConnectivityManager + real internet/Wi-Fi detectie).
+
 ## Batch 382 (nieuw — 2026-12-02)
 - CodecStatusMonitor: leest actuele A2DP codec (SBC/AAC/aptX/LDAC/LC3) via reflection + StateFlow. Sample rate ook beschikbaar.
 - EqCurveVisualizer: Compose Canvas grafiek voor 10-band EQ gains. Direct bruikbaar in EQ schermen.
@@ -86,3 +90,4 @@
 - Widget batterij live koppelen
 - CodecStatusBar UI integratie
 - EqCurveVisualizer in EQ scherm
+- Betere real-time ConnectivityManager checks in AI tuner
