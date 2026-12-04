@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -26,6 +27,7 @@ import com.example.ai.TunerNet
 import com.example.ui.theme.ImmersiveSurface
 import com.example.ui.theme.ImmersiveTextPrimary
 import com.example.ui.theme.ImmersiveTextSecondary
+import com.example.ui.theme.ImmersiveLavenderAccent
 
 @Composable
 fun NetworkQualityBar(modifier: Modifier = Modifier) {
@@ -57,7 +59,7 @@ fun NetworkQualityBar(modifier: Modifier = Modifier) {
         modifier = modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
         colors = CardDefaults.cardColors(containerColor = ImmersiveSurface)
     ) {
-        Column(modifier = Modifier.padding(12.dp)) {
+        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -65,6 +67,12 @@ fun NetworkQualityBar(modifier: Modifier = Modifier) {
                 Text("Netwerk", fontSize = 12.sp, color = ImmersiveTextSecondary)
                 Text("$score/100", fontSize = 12.sp, color = ImmersiveTextPrimary)
             }
+            LinearProgressIndicator(
+                progress = { score / 100f },
+                modifier = Modifier.fillMaxWidth(),
+                color = ImmersiveLavenderAccent,
+                trackColor = ImmersiveTextSecondary.copy(alpha = 0.3f)
+            )
             Text(label, fontSize = 13.sp, color = ImmersiveTextPrimary)
         }
     }
