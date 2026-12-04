@@ -1,3 +1,6 @@
+## Batch 384 (nieuw — 2026-12-04)
+- NetworkQualityBar: live netwerkscore (0-100) + label via TunerNet. Geïntegreerd op Home na TodayStatusBar. Real-time updates via NetworkCallback.
+
 ## Batch 383 (nieuw — 2026-12-03)
 - MainActivity.kt gefixt: juiste Compose entry point met viewModels() en SoundMaxApp. App start nu correct.
 - Verbeterde netwerkchecks voorbereid voor GeminiAudioTuner (ConnectivityManager + real internet/Wi-Fi detectie).
