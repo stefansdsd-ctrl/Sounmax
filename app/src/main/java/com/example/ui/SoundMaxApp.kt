@@ -147,6 +147,7 @@ fun SoundMaxApp(
         ) {
             ListeningScenesBar(sceneController = sceneController)
             TodayStatusBar(batteryPercent = headsetStatus.batteryPercent)
+            NetworkQualityBar()
             FeatureFinderBar()
             ActiveHoldsBar()
             WhyNowBar()
