@@ -1,3 +1,6 @@
+## Batch 385 (nieuw — 2026-12-04)
+- NetworkQualityBar verbeterd: LinearProgressIndicator voor score (0-100), betere spacing en visualisatie. Real-time via NetworkCallback.
+
 ## Batch 384 (nieuw — 2026-12-04)
 - NetworkQualityBar: live netwerkscore (0-100) + label via TunerNet. Geïntegreerd op Home na TodayStatusBar. Real-time updates via NetworkCallback.
 
