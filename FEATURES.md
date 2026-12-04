@@ -1,3 +1,6 @@
+## Batch 386 (nieuw — 2026-12-04)
+- TunerNet v2: verbeterde qualityScore met latency-schatting (estimatedLatencyMs), fijnere bandwidth tiers, en betere penalties voor congestie/roaming. Label toont nu ~latency. Betere cloud-beslissingen voor GeminiAudioTuner.
+
 ## Batch 385 (nieuw — 2026-12-04)
 - NetworkQualityBar verbeterd: LinearProgressIndicator voor score (0-100), betere spacing en visualisatie. Real-time via NetworkCallback.
 

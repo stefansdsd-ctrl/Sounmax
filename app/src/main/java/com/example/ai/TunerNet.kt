@@ -104,22 +104,46 @@ object TunerNet {
         return Bandwidth(caps.linkDownstreamBandwidthKbps, caps.linkUpstreamBandwidthKbps)
     }
 
-    /** 0-100 netwerkkwaliteit score (hoger = beter voor cloud). */
+    /** Geschatte latency in ms (hoger = slechter). */
+    fun estimatedLatencyMs(context: Context): Int {
+        if (!validated(context)) return 999
+        val bw = bandwidthInfo(context)
+        return when {
+            bw.downKbps >= 10000 -> 20
+            bw.downKbps >= 5000 -> 40
+            bw.downKbps >= 1000 -> 80
+            bw.downKbps >= SLOW_KBPS -> 150
+            else -> 300
+        }.let { base ->
+            if (congested(context) || roaming(context)) base + 100 else base
+        }
+    }
+
+    /** 0-100 netwerkkwaliteit score (hoger = beter voor cloud). Verbeterd met latency. */
     fun qualityScore(context: Context): Int {
         if (!validated(context)) return 0
-        var score = 50
+        var score = 40
         val bw = bandwidthInfo(context)
         score += when {
-            bw.downKbps >= 5000 -> 40
-            bw.downKbps >= 1000 -> 25
-            bw.downKbps >= SLOW_KBPS -> 10
+            bw.downKbps >= 10000 -> 45
+            bw.downKbps >= 5000 -> 35
+            bw.downKbps >= 1000 -> 20
+            bw.downKbps >= SLOW_KBPS -> 8
             else -> 0
         }
-        if (onWifi(context)) score += 10
-        if (tempUnmetered(context)) score += 10
-        if (metered(context)) score -= 15
-        if (roaming(context) || congested(context) || slow(context)) score -= 20
-        if (dataSaver(context)) score -= 10
+        if (onWifi(context)) score += 12
+        if (tempUnmetered(context)) score += 8
+        if (metered(context)) score -= 12
+        if (roaming(context)) score -= 18
+        if (congested(context)) score -= 15
+        if (slow(context)) score -= 20
+        if (dataSaver(context)) score -= 8
+        val latency = estimatedLatencyMs(context)
+        score -= when {
+            latency > 200 -> 15
+            latency > 100 -> 8
+            else -> 0
+        }
         return score.coerceIn(0, 100)
     }
 
@@ -129,9 +153,10 @@ object TunerNet {
         val score = qualityScore(context)
         val bw = bandwidthInfo(context)
         val bwStr = if (bw.downKbps > 0) " ${bw.downKbps}kbps" else ""
+        val lat = estimatedLatencyMs(context)
         return when {
-            !decision.allow -> "$base · ${decision.reason}$bwStr (score $score)"
-            else -> "$base$bwStr (score $score)"
+            !decision.allow -> "$base · ${decision.reason}$bwStr ~${lat}ms (score $score)"
+            else -> "$base$bwStr ~${lat}ms (score $score)"
         }
     }
 
