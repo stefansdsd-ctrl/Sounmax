@@ -1,3 +1,6 @@
+## Batch 387 (nieuw — 2026-12-05)
+- CodecStatusBar: Compose UI voor live A2DP codec (SBC/AAC/aptX/LDAC/LC3) + sample rate. Auto-refresh elke 5s. Klaar voor Home-integratie.
+
 ## Batch 386 (nieuw — 2026-12-04)
 - TunerNet v2: verbeterde qualityScore met latency-schatting (estimatedLatencyMs), fijnere bandwidth tiers, en betere penalties voor congestie/roaming. Label toont nu ~latency. Betere cloud-beslissingen voor GeminiAudioTuner.
 
@@ -97,6 +100,6 @@
 - Find-beep GATT-payload (hardware)
 - HearingTest UI + save to EqPersist
 - Widget batterij live koppelen
-- CodecStatusBar UI integratie
+- CodecStatusBar UI integratie (bar gemaakt, integreer in Home)
 - EqCurveVisualizer in EQ scherm
 - Betere real-time ConnectivityManager checks in AI tuner
