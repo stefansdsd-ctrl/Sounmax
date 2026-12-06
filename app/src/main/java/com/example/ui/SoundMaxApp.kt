@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.ble.CodecStatusMonitor
 import com.example.data.HiddenScenes
 import com.example.data.HomeToolProfiles
 import com.example.data.NowPlayingApp
@@ -71,6 +72,7 @@ fun SoundMaxApp(
     }
     val sceneController = remember(viewModel) { SceneController(viewModel) }
     val softwareAncController = remember { SoftwareAncController(context) }
+    val codecMonitor = remember { CodecStatusMonitor(context) }
 
     LaunchedEffect(Unit) { HiddenScenes.maybeAutoSlim(context) }
 
@@ -148,6 +150,7 @@ fun SoundMaxApp(
             ListeningScenesBar(sceneController = sceneController)
             TodayStatusBar(batteryPercent = headsetStatus.batteryPercent)
             NetworkQualityBar()
+            CodecStatusBar(monitor = codecMonitor)
             FeatureFinderBar()
             ActiveHoldsBar()
             WhyNowBar()
