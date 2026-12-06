@@ -1,3 +1,6 @@
+## Batch 388 (nieuw — 2026-12-06)
+- CodecStatusBar geïntegreerd op Home (na NetworkQualityBar). Live A2DP codec + sample rate zichtbaar. Monitor via remember in SoundMaxApp. Auto-refresh 5s.
+
 ## Batch 387 (nieuw — 2026-12-05)
 - CodecStatusBar: Compose UI voor live A2DP codec (SBC/AAC/aptX/LDAC/LC3) + sample rate. Auto-refresh elke 5s. Klaar voor Home-integratie.
 
@@ -100,6 +103,7 @@
 - Find-beep GATT-payload (hardware)
 - HearingTest UI + save to EqPersist
 - Widget batterij live koppelen
-- CodecStatusBar UI integratie (bar gemaakt, integreer in Home)
-- EqCurveVisualizer in EQ scherm
+- EqCurveVisualizer in EQ scherm (of verbeter de bestaande curve)
 - Betere real-time ConnectivityManager checks in AI tuner
+- AutoEQ database integratie (duizenden profielen)
+- Parametric EQ optie
