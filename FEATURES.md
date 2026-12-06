@@ -1,3 +1,6 @@
+## Batch 389 (nieuw — 2026-12-06)
+- ParametricEq: convert parametric bands (freq/gain/Q) to 10-band graphic EQ. Sample Harman curve. Betere EQ controle.
+
 ## Batch 388 (nieuw — 2026-12-06)
 - CodecStatusBar geïntegreerd op Home (na NetworkQualityBar). Live A2DP codec + sample rate zichtbaar. Monitor via remember in SoundMaxApp. Auto-refresh 5s.
 
@@ -106,4 +109,4 @@
 - EqCurveVisualizer in EQ scherm (of verbeter de bestaande curve)
 - Betere real-time ConnectivityManager checks in AI tuner
 - AutoEQ database integratie (duizenden profielen)
-- Parametric EQ optie
+- Parametric EQ UI integratie
