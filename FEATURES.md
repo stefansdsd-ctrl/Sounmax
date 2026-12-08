@@ -1,3 +1,6 @@
+## Batch 390 (nieuw — 2026-12-08)
+- SounmaxWidgetProvider: live batterij uit BatteryHistory (laatste + gemiddelde) + ETA-uren. Geen placeholder meer.
+
 ## Batch 389 (nieuw — 2026-12-06)
 - ParametricEq: convert parametric bands (freq/gain/Q) to 10-band graphic EQ. Sample Harman curve. Betere EQ controle.
 
@@ -105,8 +108,8 @@
 - Auto-ANC veldtest
 - Find-beep GATT-payload (hardware)
 - HearingTest UI + save to EqPersist
-- Widget batterij live koppelen
 - EqCurveVisualizer in EQ scherm (of verbeter de bestaande curve)
 - Betere real-time ConnectivityManager checks in AI tuner
 - AutoEQ database integratie (duizenden profielen)
 - Parametric EQ UI integratie
+- App-specifieke profielen auto-toepassen bij foreground
