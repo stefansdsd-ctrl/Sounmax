@@ -8,7 +8,9 @@ import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
 import com.example.R
+import com.example.data.BatteryHistory
 import com.example.data.SoftwareAncController
+import kotlin.math.roundToInt
 
 class SounmaxWidgetProvider : AppWidgetProvider() {
 
@@ -37,7 +39,17 @@ class SounmaxWidgetProvider : AppWidgetProvider() {
             val anc = SoftwareAncController.getInstance(context)
             val status = if (anc.isActive()) "ANC AAN" else "ANC UIT"
             views.setTextViewText(R.id.widget_status, status)
-            views.setTextViewText(R.id.widget_battery, "Batterij: --%")
+
+            val hist = BatteryHistory.load(context)
+            val lastLevel = hist.lastOrNull()?.level ?: -1
+            val avg = BatteryHistory.averageLast(context, 3)
+            val displayLevel = if (lastLevel >= 0) lastLevel else if (avg >= 0) avg.roundToInt() else -1
+            val eta = if (displayLevel >= 0) BatteryHistory.etaHours(context, displayLevel) else -1f
+            val batText = if (displayLevel >= 0) {
+                val etaStr = if (eta > 0) " (~${eta.roundToInt()}h)" else ""
+                "Batterij: $displayLevel%$etaStr"
+            } else "Batterij: --%"
+            views.setTextViewText(R.id.widget_battery, batText)
 
             val toggle = Intent(context, SounmaxWidgetProvider::class.java).apply {
                 action = ACTION_TOGGLE_ANC
