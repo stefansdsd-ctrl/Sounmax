@@ -210,6 +210,7 @@ fun SoundMaxApp(
                 EqToolsBar(viewModel = viewModel)
                 AutoEqBar(viewModel = viewModel)
                 EqShapeBar(viewModel = viewModel)
+                ParametricEqBar(viewModel = viewModel)
                 SoftwareAncBar(controller = softwareAncController)
             }
             Box(modifier = Modifier.fillMaxSize()) {
