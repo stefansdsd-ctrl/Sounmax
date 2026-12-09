@@ -1,3 +1,6 @@
+## Batch 391 (nieuw — 2026-12-09)
+- ParametricEq: convert parametric bands (freq/gain/Q) to 10-band graphic EQ via peaking response approx. Sample Harman curve. Betere EQ controle voor AutoEQ parametric of geavanceerde presets. Klaar voor UI-integratie.
+
 ## Batch 390 (nieuw — 2026-12-08)
 - SounmaxWidgetProvider: live batterij uit BatteryHistory (laatste + gemiddelde) + ETA-uren. Geen placeholder meer.
 
