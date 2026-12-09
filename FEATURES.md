@@ -1,3 +1,6 @@
+## Batch 393 (nieuw — 2026-12-09)
+- ParametricEqBar geïntegreerd in SoundMaxApp HomeExtrasBar (na EqShapeBar). Live Harman parametric curve + strength slider + EqCurveVisualizer nu direct op Home.
+
 ## Batch 392 (nieuw — 2026-12-09)
 - ParametricEqBar: Compose UI voor parametric Harman curve, strength slider, live EqCurveVisualizer. Apply via viewModel. Klaar voor Home-integratie.
 
@@ -117,5 +120,4 @@
 - EqCurveVisualizer in EQ scherm (of verbeter de bestaande curve)
 - Betere real-time ConnectivityManager checks in AI tuner
 - AutoEQ database integratie (duizenden profielen)
-- Parametric EQ UI integratie
 - App-specifieke profielen auto-toepassen bij foreground
