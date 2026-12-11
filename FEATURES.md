@@ -1,3 +1,7 @@
+## Batch 394 (nieuw — 2026-12-11)
+- SmartBatteryPredictor: verbeterde ETA met volume, codec (LDAC+), spatial/software ANC factoren.
+- SmartBatteryBar: live display met confidence, geïntegreerd op Home.
+
 ## Batch 393 (nieuw — 2026-12-09)
 - ParametricEqBar geïntegreerd in SoundMaxApp HomeExtrasBar (na EqShapeBar). Live Harman parametric curve + strength slider + EqCurveVisualizer nu direct op Home.
 
