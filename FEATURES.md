@@ -1,3 +1,6 @@
+## Batch 394 (nieuw — 2026-12-11)
+- EqCurveVisualizer verbeterd: cubic Bezier smoothing voor soepelere curve, frequentie-labels (31Hz-16kHz), stippen op bands. Hogere hoogte voor labels.
+
 ## Batch 393 (nieuw — 2026-12-09)
 - ParametricEqBar geïntegreerd in SoundMaxApp HomeExtrasBar (na EqShapeBar). Live Harman parametric curve + strength slider + EqCurveVisualizer nu direct op Home.
 
@@ -117,7 +120,7 @@
 - Auto-ANC veldtest
 - Find-beep GATT-payload (hardware)
 - HearingTest UI + save to EqPersist
-- EqCurveVisualizer in EQ scherm (of verbeter de bestaande curve)
 - Betere real-time ConnectivityManager checks in AI tuner
 - AutoEQ database integratie (duizenden profielen)
 - App-specifieke profielen auto-toepassen bij foreground
+- Home scherm declutter: collapsible categorieën voor extras
