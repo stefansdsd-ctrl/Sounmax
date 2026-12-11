@@ -190,6 +190,7 @@ fun SoundMaxApp(
                 AutoPinHoursBar()
                 TravelLockBar()
                 BatteryEtaBar(headsetStatus.batteryPercent)
+                SmartBatteryBar(currentLevel = headsetStatus.batteryPercent, codecName = selectedCodec.name)
                 SlimCatalogBar()
                 OneTapBar()
                 BestNowConnectBar()
