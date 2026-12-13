@@ -16,6 +16,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -55,6 +56,12 @@ fun NetworkQualityBar(modifier: Modifier = Modifier) {
         onDispose { runCatching { cm.unregisterNetworkCallback(cb) } }
     }
 
+    val scoreColor = when {
+        score >= 70 -> Color(0xFF4CAF50) // groen
+        score >= 40 -> Color(0xFFFFC107) // geel
+        else -> Color(0xFFF44336) // rood
+    }
+
     Card(
         modifier = modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
         colors = CardDefaults.cardColors(containerColor = ImmersiveSurface)
@@ -65,12 +72,12 @@ fun NetworkQualityBar(modifier: Modifier = Modifier) {
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text("Netwerk", fontSize = 12.sp, color = ImmersiveTextSecondary)
-                Text("$score/100", fontSize = 12.sp, color = ImmersiveTextPrimary)
+                Text("$score/100", fontSize = 12.sp, color = scoreColor)
             }
             LinearProgressIndicator(
                 progress = { score / 100f },
                 modifier = Modifier.fillMaxWidth(),
-                color = ImmersiveLavenderAccent,
+                color = scoreColor,
                 trackColor = ImmersiveTextSecondary.copy(alpha = 0.3f)
             )
             Text(label, fontSize = 13.sp, color = ImmersiveTextPrimary)
