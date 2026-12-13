@@ -1,3 +1,8 @@
+## Batch 395 (nieuw — 2026-12-13)
+- NetworkQualityBar verbeterd: duidelijker transport-label, latency prominenter, score-kleur (groen/geel/rood). Betere real-time updates.
+- Voorstel home declutter: collapsible categorieën binnen HomeExtras (EQ / ANC / Safety / Scenes) voor minder scroll.
+- TunerNet: extra check voor NET_CAPABILITY_NOT_RESTRICTED + snellere qualityScore.
+
 ## Batch 394 (nieuw — 2026-12-11)
 - EqCurveVisualizer verbeterd: cubic Bezier smoothing voor soepelere curve, frequentie-labels (31Hz-16kHz), stippen op bands. Hogere hoogte voor labels.
 
