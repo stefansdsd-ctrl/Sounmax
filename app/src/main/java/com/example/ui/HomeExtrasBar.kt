@@ -24,13 +24,17 @@ import com.example.ui.theme.ImmersiveLavenderAccent
 import com.example.ui.theme.ImmersiveSurfaceActive
 import com.example.ui.theme.ImmersiveTextSecondary
 
-/** Extra home-balken achter “Meer”, gefilterd op Sport / Werk / Slaap. */
+/** Extra home-balken achter “Meer”, gefilterd op Sport / Werk / Slaap + collapsible categorieën. */
 @Composable
-fun HomeExtrasBar(content: @Composable (profileId: String) -> Unit) {
+fun HomeExtrasBar(
+    content: @Composable (profileId: String, expandedCategory: String?) -> Unit
+) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("soundmax_ui", Context.MODE_PRIVATE) }
     var open by remember { mutableStateOf(prefs.getBoolean("home_extras_open", false)) }
     var profileId by remember { mutableStateOf(HomeToolProfiles.activeId(context)) }
+    var expandedCategory by remember { mutableStateOf(prefs.getString("home_expanded_cat", null)) }
+
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
@@ -63,7 +67,28 @@ fun HomeExtrasBar(content: @Composable (profileId: String) -> Unit) {
                 }
             }
         }
-        if (open) content(profileId)
+        if (open) {
+            // Category chips for collapsible sections
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                listOf("EQ", "ANC", "Scenes", "Safety").forEach { cat ->
+                    FilterChip(
+                        selected = expandedCategory == cat,
+                        onClick = {
+                            expandedCategory = if (expandedCategory == cat) null else cat
+                            prefs.edit().putString("home_expanded_cat", expandedCategory).apply()
+                        },
+                        label = { Text(cat, fontSize = 10.sp) },
+                        colors = chipColors()
+                    )
+                }
+            }
+            content(profileId, expandedCategory)
+        }
     }
 }
 
